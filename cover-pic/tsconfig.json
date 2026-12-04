@@ -1,6 +1,7 @@
 {
     "exclude": ["_*.ts"],
     "compilerOptions": {
+        "allowImportingTsExtensions": true,
         "alwaysStrict": true,
         "noFallthroughCasesInSwitch": true,
         "noImplicitAny": true,

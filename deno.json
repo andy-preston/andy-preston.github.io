@@ -29,6 +29,8 @@
         "_old-stuff",
         "_site",
         "cover-pic/choose.ts",
+        "cover-pic/dom.ts",
+        "cover-pic/pictures.ts",
         "cover-pic/_val-town.ts",
         "cover-pic/tsconfig.json",
         "fixed"
