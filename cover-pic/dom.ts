@@ -36,16 +36,16 @@ export default () => {
         });
     };
 
-    const loadPic = (url: string, title: string) => {
+    const picLoader = (url: string, title: string) => {
         image.setAttribute("src", url);
         image.setAttribute("alt", title);
     };
 
     return {
         'onLoad': onLoad,
-        'onClick': onClick,
         'onLoadPic': onLoadPic,
-        'loadPic': loadPic,
+        'picLoader': picLoader,
+        'onClick': onClick,
     };
 
 };

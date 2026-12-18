@@ -1,49 +1,48 @@
 type PicLoadHandler = (url: string, title: string) => void;
 
 export default () => {
-    let lastPicture: number
-    let currentPicture: number;
+    let last: number
+    let current: number;
     let loadHandler: PicLoadHandler;
     let theList: Array<[string, string]>;
 
-    const firstPicture = () =>
-        Math.floor(Math.random() * theList.length);
+    const prev = () =>
+        current == 0 ? last : current - 1;
 
-    const nextPicture = (goBackwards: Boolean) => goBackwards ?
-        (currentPicture == 0 ? lastPicture : currentPicture - 1) :
-        (currentPicture == lastPicture ? 0 : currentPicture + 1);
-
-    const loader = (callBack: PicLoadHandler) => {
-        loadHandler = callBack;
-    }
-
-    const showPicture = (index: number) => {
-        loadHandler(...theList[index]);
-        currentPicture = index;
-    };
+    const next = () =>
+        current == last ? 0 : current + 1;
 
     const preloadPicture = (index: number) => {
         (new Image()).src = theList[index][0];
     };
 
-    const onLoad = () => {
-        preloadPicture(nextPicture(false));
-        preloadPicture(nextPicture(true));
+    const preload = () => {
+        preloadPicture(next());
+        preloadPicture(prev());
     };
 
-    const onClick = (onLeft: boolean) => {
-        showPicture(nextPicture(onLeft));
+    const loader = (callBack: PicLoadHandler) => {
+        loadHandler = callBack;
+    }
+
+    const showing = (index: number) => {
+        loadHandler(...theList[index]);
+        current = index;
+    };
+
+    const sequence = (previous: boolean) => {
+        showing(previous ? prev() : next());
     };
 
     const start = (picturesAndCaptions: Array<[string, string]>) => {
         theList = picturesAndCaptions;
-        lastPicture = theList.length - 1;
-        showPicture(firstPicture());
+        last = theList.length - 1;
+        showing(Math.floor(Math.random() * theList.length));
     };
 
     return {
-        "onClick": onClick,
-        "onLoad": onLoad,
+        "sequence": sequence,
+        "preload": preload,
         "loader": loader,
         "start": start,
     }
