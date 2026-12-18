@@ -9,6 +9,6 @@ theDom.onLoad(() => {
     theDom.onClick(thePics.sequence);
     thePics.loader(theDom.picLoader);
     fetch(
-        "https://edgeeffect-websitefrontpagealbum.web.val.run?album=0qThsn"
+        "https://album.edgeeffect.workers.dev/?album=0qThsn"
     ).then(response => response.json().then(thePics.start));
 });
