@@ -38,5 +38,5 @@ export default function* (_: Lume.Data) {
     // These were discarded
     // because I was talking out of my... erm... hat
     yield redirector("ebtables", "/ebtables.html", "/");
-    yield redirector("bitcoin", "/bitcoin", "/");
+    yield redirector("bitcoin", "/bitcoin/", "/");
 }
